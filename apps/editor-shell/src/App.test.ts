@@ -1,0 +1,1 @@
+import {it,expect} from 'vitest';import {diffLines} from 'diff';it('computes added and removed editor diff',()=>{const d=diffLines('a\n','b\n');expect(d.some(x=>x.added)).toBe(true);expect(d.some(x=>x.removed)).toBe(true)});
