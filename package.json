@@ -1,0 +1,1 @@
+{"name":"s9-ai-code-editor","private":true,"packageManager":"pnpm@9.15.4","scripts":{"dev":"pnpm --filter @s9/editor-shell dev","test":"pnpm --filter @s9/editor-shell test && pytest packages/ast-indexer/tests packages/agent-core/tests packages/sandbox-runner/tests","test:python":"pytest packages/ast-indexer/tests packages/agent-core/tests packages/sandbox-runner/tests"}}
