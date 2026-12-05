@@ -1,1 +1,18 @@
-{"name":"s9-ai-code-editor","private":true,"packageManager":"pnpm@9.15.4","scripts":{"dev":"pnpm --filter @s9/editor-shell dev","test":"pnpm --filter @s9/editor-shell test && pytest packages/ast-indexer/tests packages/agent-core/tests packages/sandbox-runner/tests","test:python":"pytest packages/ast-indexer/tests packages/agent-core/tests packages/sandbox-runner/tests"}}
+{
+  "name": "s9",
+  "private": true,
+  "packageManager": "pnpm@9.15.4",
+  "engines": {
+    "node": ">=20.19"
+  },
+  "scripts": {
+    "dev": "pnpm --filter @s9/editor-shell dev",
+    "build": "pnpm --filter @s9/editor-shell build",
+    "test": "pnpm -r --workspace-concurrency=1 test",
+    "lint": "pnpm -r lint",
+    "typecheck": "pnpm -r typecheck",
+    "test:js": "pnpm --filter @s9/editor-shell test",
+    "test:py": "pnpm --filter @s9/ast-indexer --filter @s9/verification-runner test",
+    "setup:py": "python3 -m pip install -e \"packages/ast-indexer[dev]\" -e \"packages/verification-runner[dev]\""
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "name": "@s9/verification-runner",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Python package: structured lint/test runner (see pyproject.toml)",
+  "scripts": {
+    "test": "python3 -m pytest",
+    "lint": "python3 -m ruff check ."
+  }
+}

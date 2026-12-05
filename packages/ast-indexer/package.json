@@ -1,0 +1,10 @@
+{
+  "name": "@s9/ast-indexer",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Python package: tree-sitter structural symbol index (see pyproject.toml)",
+  "scripts": {
+    "test": "python3 -m pytest",
+    "lint": "python3 -m ruff check ."
+  }
+}
