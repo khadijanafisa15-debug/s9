@@ -1,0 +1,31 @@
+{
+  "name": "@s9/wasm-sandbox",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Zero-backend, in-browser TypeScript + esbuild-wasm + WebContainers runtime for S9 generated apps",
+  "exports": {
+    ".": "./src/index.ts",
+    "./browser": "./src/browser.ts",
+    "./node": "./src/node.ts",
+    "./vite": "./src/vite-plugin.ts",
+    "./libs": "./src/libs-virtual.d.ts",
+    "./worker-rpc": "./src/worker-rpc.ts"
+  },
+  "scripts": {
+    "test": "vitest run",
+    "typecheck": "tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "@types/react": "19.2.18",
+    "@types/react-dom": "19.2.7",
+    "@webcontainer/api": "1.6.4",
+    "esbuild-wasm": "0.28.2",
+    "typescript": "5.9.3"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "vite": "^7.3.8",
+    "vitest": "^4.1.12"
+  }
+}

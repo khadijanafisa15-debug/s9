@@ -1,0 +1,18 @@
+{
+  "name": "@s9/self-healing-agent",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Autonomous prompt-to-code engine with silent compile/runtime self-correction (Ollama + BYOK OpenAI/Anthropic/Gemini)",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "test": "vitest run",
+    "typecheck": "tsc -p tsconfig.json"
+  },
+  "devDependencies": {
+    "typescript": "5.9.3",
+    "vitest": "^4.1.12"
+  }
+}
