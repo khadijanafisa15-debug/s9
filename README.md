@@ -19,7 +19,7 @@ The packages don't import each other. They share data only through JSON: the edi
 
 ```sh
 pnpm install          # JS dependencies for every workspace package
-pnpm setup:py         # pip install -e the two Python packages with their [dev] extras
+pnpm setup:py         # upgrades pip (editable installs need PEP 660), then pip install -e both Python packages with [dev] extras
 ```
 
 Use a virtualenv if you like: `python3 -m venv .venv && source .venv/bin/activate` before running `pnpm setup:py`.

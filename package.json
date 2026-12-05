@@ -13,6 +13,6 @@
     "typecheck": "pnpm -r typecheck",
     "test:js": "pnpm --filter @s9/editor-shell test",
     "test:py": "pnpm --filter @s9/ast-indexer --filter @s9/verification-runner test",
-    "setup:py": "python3 -m pip install -e \"packages/ast-indexer[dev]\" -e \"packages/verification-runner[dev]\""
+    "setup:py": "python3 -m pip install -q -U pip && python3 -m pip install -e \"packages/ast-indexer[dev]\" -e \"packages/verification-runner[dev]\""
   }
 }
