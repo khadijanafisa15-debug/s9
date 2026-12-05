@@ -1,1 +1,16 @@
-{"name":"s9-ai-code-editor","private":true,"packageManager":"pnpm@9.15.4","scripts":{"dev":"pnpm --filter @s9/editor-shell dev","test":"pnpm --filter @s9/editor-shell test && pytest packages/ast-indexer/tests packages/agent-core/tests packages/sandbox-runner/tests","test:python":"pytest packages/ast-indexer/tests packages/agent-core/tests packages/sandbox-runner/tests"}}
+{
+  "name": "s9",
+  "private": true,
+  "packageManager": "pnpm@9.15.4",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "dev": "pnpm --filter @s9/web-studio dev",
+    "build": "pnpm --filter @s9/web-studio build",
+    "preview": "pnpm --filter @s9/web-studio preview",
+    "test": "pnpm -r test",
+    "typecheck": "pnpm -r typecheck",
+    "test:python": "pytest packages/ast-indexer/tests packages/agent-core/tests packages/sandbox-runner/tests"
+  }
+}
