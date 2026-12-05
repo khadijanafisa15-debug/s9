@@ -1,3 +1,69 @@
-import {useState} from 'react';import Editor from '@monaco-editor/react';import {diffLines} from 'diff';
-const seed={'src/main.ts':'export const hello = "S9";\n','README.md':'# S9\n'};
-export default function App(){const [files,setFiles]=useState(seed);const [path,setPath]=useState('src/main.ts');const [task,setTask]=useState('');const [logs,setLogs]=useState<string[]>(['Agent ready']);const [before,setBefore]=useState('');const text=files[path];const diff=diffLines(before,text).filter(x=>x.added||x.removed);async function run(){setBefore(text);try{const r=await fetch(`${import.meta.env.VITE_AGENT_URL||'http://localhost:8000'}/tasks`,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({task,files})});const d=await r.json();if(d.edits)setFiles(f=>({...f,...d.edits}));setLogs(d.logs||[JSON.stringify(d)]);}catch(e){setLogs([String(e)]);}}return <main><header>S9 · AI Code Editor</header><section><nav><h3>Explorer</h3>{Object.keys(files).map(p=><button key={p} onClick={()=>setPath(p)}>{p}</button>)}</nav><article><label>{path}</label><Editor theme="vs-dark" height="100%" language="typescript" value={text} onChange={v=>setFiles(f=>({...f,[path]:v||''}))}/></article><aside><h3>AI Agent</h3><textarea value={task} onChange={e=>setTask(e.target.value)} placeholder="Describe a task"/><button onClick={run}>Run task</button><h4>Live diff</h4><pre>{diff.map(p=>(p.added?'+ ':'- ')+p.value).join('')||'No changes'}</pre><h4>Verification logs</h4>{logs.map((l,i)=><p key={i}>{l}</p>)}</aside></section></main>}
+import { useMemo, useReducer } from 'react';
+import { EditorPane } from './components/EditorPane';
+import { FileTree } from './components/FileTree';
+import { Sidebar } from './components/Sidebar';
+import type { AiProposal, Files, VerificationReport } from './lib/types';
+import { initWorkspace, isDirty, workspaceReducer } from './lib/workspace';
+import { sampleFiles, sampleProposals, sampleReport } from './sample';
+
+export interface AppProps {
+  files?: Files;
+  proposals?: AiProposal[];
+  report?: VerificationReport | null;
+}
+
+export default function App({
+  files = sampleFiles,
+  proposals = sampleProposals,
+  report = sampleReport,
+}: AppProps) {
+  const [state, dispatch] = useReducer(workspaceReducer, undefined, () =>
+    initWorkspace(files, { proposals, report }),
+  );
+  const paths = useMemo(() => Object.keys(state.files), [state.files]);
+  const dirty = useMemo(() => new Set(paths.filter((p) => isDirty(state, p))), [paths, state]);
+  const changed = useMemo(
+    () =>
+      new Set(
+        state.proposals.filter((p) => p.status === 'pending').flatMap((p) => p.edits.map((e) => e.path)),
+      ),
+    [state.proposals],
+  );
+  const open = (path: string) => dispatch({ type: 'open', path });
+  const openPath = state.openPath;
+
+  return (
+    <div className="app">
+      <header className="topbar">
+        <span className="logo">S9</span>
+        <span className="title">Editor</span>
+        <span className="spacer" />
+        <span className="muted">
+          {paths.length} files{dirty.size ? ` · ${dirty.size} unsaved` : ''}
+        </span>
+        <button className="btn small" disabled={!dirty.size} onClick={() => dispatch({ type: 'save' })}>
+          Save all
+        </button>
+      </header>
+      <main className="layout">
+        <FileTree paths={paths} openPath={openPath} dirty={dirty} changed={changed} onOpen={open} />
+        <EditorPane
+          path={openPath}
+          content={openPath ? state.files[openPath] : ''}
+          dirty={openPath ? dirty.has(openPath) : false}
+          onChange={(content) => openPath && dispatch({ type: 'edit', path: openPath, content })}
+          onSave={() => openPath && dispatch({ type: 'save', path: openPath })}
+        />
+        <Sidebar
+          files={state.files}
+          proposals={state.proposals}
+          report={state.report}
+          onApply={(id) => dispatch({ type: 'apply', id })}
+          onReject={(id) => dispatch({ type: 'reject', id })}
+          onReport={(r) => dispatch({ type: 'report', report: r })}
+          onOpen={open}
+        />
+      </main>
+    </div>
+  );
+}
